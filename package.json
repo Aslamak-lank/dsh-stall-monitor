@@ -1,0 +1,58 @@
+{
+  "name": "dsh-stall-monitor",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Three-level stall judge for DSH shell jobs: warn on long-but-progressing calls, snapshot and ask on silence, and only kill after sustained silence plus telemetry attestation.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./lib/judge": "./lib/judge.js",
+    "./lib/config": "./lib/config.js",
+    "./lib/telemetry": "./lib/telemetry.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "watchdog",
+    "monitor",
+    "stall",
+    "hang",
+    "jobs",
+    "process"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node tests/judge.test.mjs && node tests/telemetry.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aslamak-lank/dsh-stall-monitor.git"
+  },
+  "homepage": "https://github.com/Aslamak-lank/dsh-stall-monitor",
+  "bugs": {
+    "url": "https://github.com/Aslamak-lank/dsh-stall-monitor/issues"
+  },
+  "license": "MIT"
+}
